@@ -6,15 +6,13 @@ spring:
     name: api-gateway
   cloud:
     gateway:
-      discovery:
-        locator:
-          enabled: true
-          lower-case-service-id: true
-      routes:
-        - id: parking-space-service
-          uri: lb://parking-space-service
-          predicates:
-            - Path=/api/parking-spaces/**
+      server:
+        webmvc:
+          routes:
+            - id: parking-space-service
+              uri: lb://PARKING-SPACE-SERVICE
+              predicates:
+                - Path=/api/parking-spaces/**
 
 eureka:
   client:
